@@ -3,7 +3,7 @@
 > A local-first Snowflake query profiler for your terminal.
 
 > [!WARNING]
-> Nothing works yet: the plan is in the [Roadmap](ROADMAP.md).
+> Early work: milestone 0 of the [Roadmap](ROADMAP.md) is in progress and everything may change.
 
 Rime fetches a query's operator statistics from Snowflake, stores them in SQLite and shows the operator tree offline, so you can read, diagnose and compare query profiles without opening Snowsight.
 
@@ -17,13 +17,20 @@ Snowsight's query profile only lives in the browser, disappears after 14 days an
 - Does it spill to disk, scan almost every micro-partition, or explode rows in a join?
 - Why is today's run of this query slower than last week's?
 
-## Planned commands
+## Commands
 
 ```text
 rime capture <QUERY_ID> [--connection NAME]   # the only command that contacts Snowflake
 rime show <QUERY_ID> [--format table|json]    # operator tree from the local store
-rime list                                     # captured queries
+rime list                                     # captured queries, newest first
 ```
+
+`capture` runs two `SELECT` statements on the connection's warehouse:
+
+- `GET_QUERY_OPERATOR_STATS` for the operators; Snowflake keeps them 14 days for completed queries, and the role needs `OPERATE` or `MONITOR` on the query's warehouse.
+- `SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY` for the text, warehouse, timing, pruning and spill; it lags up to 45 minutes, so a recent query gets its metadata on a later `capture`, which keeps the metadata it already has.
+
+The database is `$XDG_DATA_HOME/rime/rime.sqlite`, or the path in `RIME_DB`.
 
 ## Rules
 

@@ -9,6 +9,8 @@ cargo build --workspace
 cargo run -p rime -- <args>
 ```
 
+To try `show` and `list` offline, set `RIME_DB` to a scratch file and load [the synthetic fixture](fixtures/operator_stats.json) into its `operator` table.
+
 Quality gates, all of which must pass before a commit and in CI:
 
 ```bash
@@ -30,7 +32,7 @@ cargo test --workspace
 4. **Least privilege:** do not require `ACCOUNTADMIN`; report a query the role cannot see as not visible, not as missing.
 5. **Provenance:** keep raw JSON, source and capture time for every stored row.
 6. **Synthetic fixtures only:** no real query text, account names or identifiers in tests or examples.
-7. **Safe SQL:** bind values, never concatenate input into SQL.
+7. **Safe SQL:** bind values; where Snowflake takes no bind, check the value's exact format before it goes into SQL.
 
 ## TUI keys
 

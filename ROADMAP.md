@@ -2,7 +2,7 @@
 
 Complete each milestone's exit criteria before starting the next one.
 
-**Status:** Milestone 0 has not started; the workspace and CLI skeleton exist.
+**Status:** Milestone 0 is done apart from the live check of its exit criteria, which the maintainer runs.
 
 ## Milestone 0: capture one query and show its operator tree
 
@@ -13,7 +13,7 @@ Tasks:
 - Read connections from `~/.config/snowflake/config.toml` and support key pair (JWT) authentication first, as flurry does.
 - Fetch operators with `GET_QUERY_OPERATOR_STATS`, binding the query ID and selecting `QUERY_ID`, `STEP_ID`, `OPERATOR_ID`, `PARENT_OPERATORS`, `OPERATOR_TYPE`, `OPERATOR_STATISTICS`, `EXECUTION_TIME_BREAKDOWN` and `OPERATOR_ATTRIBUTES`.
 - Fetch query metadata from `SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY`: text, warehouse and size, start time, elapsed time, bytes scanned, partitions scanned and total, and spill.
-- Decide how to handle a query newer than the `ACCOUNT_USAGE` latency of up to 45 minutes: retry later, or store operators now and metadata later.
+- Store operators even when `ACCOUNT_USAGE` does not have the query yet, and add its metadata on a later capture.
 - Parse the VARIANT columns into `rime-profile` types and keep the raw JSON for keys Rime does not model.
 - Build the operator tree per step from `PARENT_OPERATORS`, with a visited set so an operator with several parents is shown once and cycles cannot loop.
 - Store one row per query and one per operator in SQLite, with `captured_at` and the source of each part, in one transaction.
